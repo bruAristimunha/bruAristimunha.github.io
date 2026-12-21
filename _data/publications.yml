@@ -1,3 +1,27 @@
+- id: paper-p42
+  num: 42
+  authors: Banville, H.*, d’Ascoli, S.*, Dahan, S.*, Gadonneix, J.*, Aristimunha, B.*, Benchetrit, Y., Guetschel, P., ... & King, J.-R.
+  year: 2026
+  title: 'Universal Brain Model: a unified architecture to scale with human brain activity'
+  summary: We trained one model on 113,000 hours of EEG, MEG, intracranial EEG, fMRI and fNIRS recordings. It ranked first overall for each recording method on NeuralBench, a benchmark covering 74 tasks.
+  venue: Preprint
+  type: report
+  links:
+    pdf: https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf
+    site: https://aidemos.atmeta.com/universal-brain/blog/
+    code: https://github.com/facebookresearch/universal-brain
+  figure: /assets/images/publications/universal-brain-model.webp
+  map:
+    area: Models
+    topic: Foundation and transfer models
+    label: Universal Brain Model
+  bibtex: |-
+    @misc{banville2026universal,
+      title = {Universal Brain Model: A unified architecture to scale with human brain activity},
+      author = {Banville, Hubert and d'Ascoli, Stéphane and Dahan, Simon and Gadonneix, Julien and Aristimunha, Bruno and Benchetrit, Yohann and Guetschel, Pierre and Rapin, Jérémy and Careil, Marlène and Lévy, Jarod and Panchavati, Saarang and Ratouchniak, Antoine and Evanson, Linnea and Zhang, Mingfang (Lucy) and Cascardi, Elisa and Begany, Katelyn and Brooks, Teon and Raugel, Josephine and Houhamdi, Sophia and Bel, Corentin and Santos Revilla, Andrea and Rommel, Cédric and Kowshik, Bhargav and Cobos Álvarez, Juan and Trinh Manh, Cuong and Nguyen, Quoc Duc and Bonnaire, Julie and Bourdillon, Pierre and Pallier, Christophe and Moreau, Thomas and Delorme, Arnaud and King, Jean-Rémi},
+      year = {2026},
+      url = {https://aidemos.atmeta.com/universal-brain/}
+    }
 - id: paper-p41
   num: 41
   authors: Shahi, K., Aristimunha, B., & Delorme, A.

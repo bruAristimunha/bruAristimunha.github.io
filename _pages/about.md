@@ -12,6 +12,52 @@ redirect_from:
 
 <h2 id="-featured">Selected work</h2>
 
+{% assign ubm = site.data.publications | where: "id", "paper-p42" | first %}
+<section class="featured-paper featured-paper--ubm" aria-labelledby="universal-brain-model">
+  <div class="featured-paper__body">
+    <p class="featured-paper__eyebrow">Research highlight · Co-first author · {{ ubm.year }}</p>
+    <h3 class="featured-paper__title" id="universal-brain-model">
+      <span class="visually-hidden">{{ ubm.map.label }}</span>
+      <img src="{{ '/assets/images/publications/universal-brain-model.svg' | relative_url }}" width="1000" height="687" alt="">
+    </h3>
+    <p class="featured-paper__summary">{{ ubm.summary }}</p>
+    <p class="featured-paper__links">
+      <a class="featured-paper__primary" href="{{ ubm.links.pdf }}">Paper</a>
+      <a href="{{ ubm.links.code }}">Code</a>
+      <a href="{{ ubm.links.site }}">Meta FAIR demo</a>
+    </p>
+  </div>
+  <div class="featured-paper__figure">
+    <video id="ubm-animation" controls muted loop playsinline preload="none" width="640" height="640"
+      poster="{{ '/assets/videos/universal-brain-model-poster.webp' | relative_url }}"
+      aria-label="Meta FAIR animation showing EEG, MEG, intracranial EEG, fMRI and fNIRS sensors forming around a head, then merging into one brain. Silent.">
+      <source src="{{ '/assets/videos/universal-brain-model.mp4' | relative_url }}" type="video/mp4">
+      <a href="{{ ubm.links.site }}">Watch the animation at Meta FAIR</a>
+    </video>
+  </div>
+</section>
+<script>
+  (() => {
+    const video = document.getElementById('ubm-animation');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !window.IntersectionObserver) return;
+    let resume = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        if (resume) video.play().catch(() => { /* Native controls remain available. */ });
+      } else {
+        resume = !video.paused || !video.played.length;
+        video.pause();
+      }
+    });
+    observer.observe(video);
+    motion.addEventListener('change', () => {
+      observer.disconnect();
+      video.pause();
+    }, { once: true });
+  })();
+</script>
+
 <section class="featured-paper featured-paper--video" aria-labelledby="masking-highlight-title">
   <div class="featured-paper__body">
     <p class="featured-paper__eyebrow">EEG foundation models · 2026</p>
@@ -482,6 +528,7 @@ redirect_from:
 {% if pub.links.doi %}<a href="{{ pub.links.doi }}">DOI</a>{% endif %}
 {% if pub.links.journal %}<a href="{{ pub.links.journal }}">Journal</a>{% endif %}
 {% if pub.links.site %}<a href="{{ pub.links.site }}">Website</a>{% endif %}
+{% if pub.links.code %}<a href="{{ pub.links.code }}">Code</a>{% endif %}
 <span class="pubtrack__copies">
 <button type="button" class="pubtrack__copy" data-copy-reference="{{ reference | escape }}" aria-label="Copy reference for {{ pub.title | escape }}"><span>Copy reference</span></button>
 {% if pub.bibtex %}<button type="button" class="pubtrack__copy" data-copy-bibtex="{{ pub.bibtex | escape }}" aria-label="Copy BibTeX for {{ pub.title | escape }}"><span>Copy BibTeX</span></button>{% endif %}

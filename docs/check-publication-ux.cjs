@@ -11,8 +11,13 @@ async function checkAccessibility(page) {
   assert.deepEqual(violations, []);
 }
 
-async function checkPaperLayout(page, width, wide) {
+async function resizeAndSettle(page, width) {
   await page.setViewportSize({ width, height: 900 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+async function checkPaperLayout(page, width, wide) {
+  await resizeAndSettle(page, width);
   const entry = page.locator('.pubtrack__entry:has(.pubpanel__body--split)').first();
   const citation = await entry.locator('.pubtrack__citation').boundingBox();
   const note = await entry.locator('.pubtrack__summary').boundingBox();
@@ -55,6 +60,15 @@ async function main() {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url.origin });
     const page = await context.newPage();
     await page.goto(url.href);
+    const animation = page.locator('#ubm-animation');
+    await animation.scrollIntoViewIfNeeded();
+    assert.ok(await animation.evaluate(video => video.paused && video.controls), 'Reduced motion leaves playback to the visitor');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.reload();
+    await animation.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('#ubm-animation').currentTime > 0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() => document.querySelector('#ubm-animation').paused);
     for (const width of [320, 360, 390, 430, 600, 601, 667, 768, 924, 925, 1024, 1280, 1440, 1730, 1920]) {
       await page.setViewportSize({ width, height: 800 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
@@ -112,7 +126,7 @@ async function main() {
     assert.deepEqual(await manual.evaluate(el => [document.activeElement === el, el.selectionStart, el.selectionEnd]),
       [true, 0, text.length]);
     await checkAccessibility(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
+    await resizeAndSettle(page, 1440);
     const fallback = await entry.locator('.pubtrack__manual').boundingBox();
     const actions = await entry.locator('.pubtrack__links').boundingBox();
     assert.ok(fallback.y >= actions.y + actions.height && Math.abs(fallback.width - actions.width) < 2,
