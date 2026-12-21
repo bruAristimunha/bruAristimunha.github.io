@@ -453,7 +453,7 @@
   venue: Journal of Neural Engineering
   venue_short: JNE
   type: journal
-  status: submitted
+  status: under-revision
   last_in_year: true
   figure: /assets/images/publications/spd-networks-bci-review.png
   figure_alt: A geodesic joins two covariance matrices on the SPD manifold. The logarithmic map projects the second matrix onto the tangent plane at the first.
@@ -466,7 +466,7 @@
       title = "{SPD} neural networks for {BCI}: a primer and a review",
       author = {Bonnet, Stéphane and Darley, Gatien and Bouchard, Florent and Maia, Isabella Costa and Aristimunha, Bruno and Congedo, Marco},
       year = {2026},
-      note = {Submitted to the Journal of Neural Engineering}
+      note = {Under revision at the Journal of Neural Engineering}
     }
 - id: paper-p3
   num: 3
