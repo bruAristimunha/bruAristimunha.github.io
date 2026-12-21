@@ -501,8 +501,9 @@ redirect_from:
 <div class="pubtrack__rows">
 {% assign dated_pubs = group.items | where_exp: "p", "p.event_month != nil" | sort: "event_month" | reverse %}
 {% assign undated_pubs = group.items | where_exp: "p", "p.event_month == nil" | sort: "venue" %}
-{% assign venue_sorted_pubs = dated_pubs | concat: undated_pubs %}
-{% for pub in venue_sorted_pubs %}
+{% assign last_pubs = group.items | where: "last_in_year", true %}
+{% assign ordered_pubs = dated_pubs | concat: undated_pubs | where_exp: "p", "p.last_in_year != true" | concat: last_pubs %}
+{% for pub in ordered_pubs %}
 {% assign authors = pub.authors | escape | replace: "Aristimunha, B.", "<strong>Aristimunha, B.</strong>" | replace: "Pinto, B. A.", "<strong>Pinto, B. A.</strong>" %}
 {% if pub.links.pdf %}{% assign title_href = pub.links.pdf | relative_url %}{% elsif pub.links.arxiv %}{% assign title_href = pub.links.arxiv %}{% elsif pub.links.doi %}{% assign title_href = pub.links.doi %}{% elsif pub.links.site %}{% assign title_href = pub.links.site %}{% else %}{% assign title_href = "" %}{% endif %}
 <article class="pubtrack__entry pubtrack__entry--{{ pub.type }} anchor" id="{{ pub.id }}" data-type="{{ pub.type }}">
@@ -538,7 +539,7 @@ redirect_from:
 {% if pub.figure or pub.abstract %}<details class="pubpanel pubpanel--{{ pub.type }}">
 <summary class="pubpanel__toggle">{% if pub.figure and pub.abstract %}Abstract and figure{% elsif pub.abstract %}Abstract{% else %}Figure{% endif %}</summary>
 <div class="pubpanel__body{% if pub.figure and pub.abstract %} pubpanel__body--split{% endif %}">
-{% if pub.figure %}<a class="pubpanel__figure" href="{{ pub.figure | relative_url }}" target="_blank" rel="noopener noreferrer" title="Open figure at full size"><img src="{{ pub.figure | relative_url }}" alt="Summary figure for {{ pub.title | escape }}" loading="lazy"></a>{% endif %}
+{% if pub.figure %}<a class="pubpanel__figure" href="{{ pub.figure | relative_url }}" target="_blank" rel="noopener noreferrer" title="Open figure at full size"><img src="{{ pub.figure | relative_url }}" alt="{% if pub.figure_alt %}{{ pub.figure_alt | escape }}{% else %}Summary figure for {{ pub.title | escape }}{% endif %}" loading="lazy"></a>{% endif %}
 {% if pub.abstract %}<p class="pubpanel__abstract">{{ pub.abstract }}</p>{% endif %}
 </div>
 </details>{% endif %}

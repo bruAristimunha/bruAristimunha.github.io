@@ -450,8 +450,13 @@
   year: 2026
   title: 'SPD neural networks for BCI: a primer and a review'
   summary: We review how neural networks use symmetric positive-definite matrices to decode EEG signals for brain–computer interfaces and compare them with convolutional networks and Riemannian classifiers.
-  venue: Unpublished manuscript
-  type: report
+  venue: Journal of Neural Engineering
+  venue_short: JNE
+  type: journal
+  status: submitted
+  last_in_year: true
+  figure: /assets/images/publications/spd-networks-bci-review.png
+  figure_alt: A geodesic joins two covariance matrices on the SPD manifold. The logarithmic map projects the second matrix onto the tangent plane at the first.
   map:
     area: Models
     topic: Decoding architectures
@@ -461,7 +466,7 @@
       title = "{SPD} neural networks for {BCI}: a primer and a review",
       author = {Bonnet, Stéphane and Darley, Gatien and Bouchard, Florent and Maia, Isabella Costa and Aristimunha, Bruno and Congedo, Marco},
       year = {2026},
-      note = {Unpublished manuscript}
+      note = {Submitted to the Journal of Neural Engineering}
     }
 - id: paper-p3
   num: 3

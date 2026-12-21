@@ -19,6 +19,10 @@ check(entries.size == pubs.size, 'visible and exported publication counts')
 pubs.each do |pub|
   entry = entries.find { |e| e['id'] == pub['id'] }
   check(entry, "visible ID #{pub['id']}")
+  if pub['last_in_year']
+    last = html.css("#pubyear-#{pub['year']} article.pubtrack__entry").last
+    check(last == entry, "last publication of #{pub['year']}")
+  end
   check(entry.at_css('.pubtrack__title').text == pub['title'], "title #{pub['id']}")
   summary = pub.fetch('summary')
   check(!summary.strip.empty? && entry.at_css('.pubtrack__summary').text == summary, "summary #{pub['id']}")
