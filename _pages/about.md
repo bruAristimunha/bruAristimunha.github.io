@@ -53,7 +53,7 @@ redirect_from:
   <div class="featured-paper__body">
     <p class="featured-paper__eyebrow">Competition · Brain and Body Workshop at NeurIPS 2026</p>
     <h3 class="featured-paper__title">EEG/EMG Foundation Challenge 2026</h3>
-    <p class="featured-paper__authors">Main lead: Bruno Aristimunha · Hosted by Yneuro, Inria, and UC San Diego, with 30 organizers from 15 institutions and 8 countries</p>
+    <p class="featured-paper__authors">Main lead: Bruno Aristimunha · Hosted by Inria and UC San Diego, with 30 organizers from 15 institutions and 8 countries</p>
     <p class="featured-paper__summary">I am the main lead of the 2026 competition. Four decoding tracks — EEG-to-Image, BCI decoding, sleep onset, and EMG-to-Pose — test models across new stimuli, sessions, and people. Registration is open; the competition runs 21 Sep – 21 Nov 2026, with a $20,000 prize pool and winners celebrated at NeurIPS in Sydney. The 2025 edition gathered 1,197 teams from 247 institutions.</p>
     <p class="featured-paper__links">
       <a href="https://neural-interfaces26.github.io/" target="_blank" rel="noopener noreferrer">Competition website</a>
@@ -96,7 +96,7 @@ redirect_from:
   <div class="journey__header">
     <h3 class="journey__title">A research scientist, in motion</h3>
     <p class="journey__lede">
-      Three countries, one through-line: building tools to decode signals from the brain. It started at a 2012 high-school science fair in Mato Grosso do Sul (I was sixteen), went through a cotutelle PhD between Paris-Saclay and UFABC, and continues today at Yneuro, as a Research Associate at UC San Diego INC.
+      Three countries, one through-line: building tools to decode signals from the brain. It started at a 2012 high-school science fair in Mato Grosso do Sul (I was sixteen), went through a cotutelle PhD between Paris-Saclay and UFABC, and continues today as a Research Associate at UC San Diego INC.
     </p>
   </div>
 
@@ -121,18 +121,10 @@ redirect_from:
         <div class="journey__panel-kicker">Act 01 — Now</div>
         <div class="journey__panel-period">2026 →</div>
         <h3 class="journey__panel-title">Research Scientist</h3>
-        <div class="journey__panel-place">Yneuro 🇫🇷 · UC San Diego INC 🇺🇸</div>
-        <p class="journey__panel-summary">Research Scientist at Yneuro and Research Associate at UC San Diego (INC). Lead maintainer of <strong>Braindecode</strong> and <strong>MOABB</strong>. Lead organizer of the MLSP 2025 Special Session on Decoding the Brain Time Series.</p>
+        <div class="journey__panel-place">UC San Diego INC 🇺🇸</div>
+        <p class="journey__panel-summary">Research Associate at UC San Diego (INC). Lead maintainer of <strong>Braindecode</strong> and <strong>MOABB</strong>. Lead organizer of the MLSP 2025 Special Session on Decoding the Brain Time Series.</p>
       </header>
       <ol class="journey__milestones">
-        <li class="journey__ms is-highlight">
-          <span class="journey__ms-dot" aria-hidden="true"></span>
-          <div class="journey__ms-row">
-            <span class="journey__ms-year">2026</span>
-            <span class="journey__ms-label">Yneuro — Research Scientist</span>
-          </div>
-          <div class="journey__ms-note">Joined post-PhD to continue work on EEG decoding and foundation models for neural signals.</div>
-        </li>
         <li class="journey__ms is-highlight">
           <span class="journey__ms-dot" aria-hidden="true"></span>
           <div class="journey__ms-row">
@@ -540,13 +532,6 @@ redirect_from:
 <div class="timeline-island">
   <ol class="timeline-island__list">
     <li class="timeline-island__item timeline-island__item--highlight">
-      <div class="timeline-island__row">
-        <span class="timeline-island__date">2026 →</span>
-        <span class="timeline-island__title">Research Scientist, <a href="https://www.yneuro.com/">Yneuro</a></span>
-      </div>
-      <p class="timeline-island__detail">France 🇫🇷. Tools for EEG decoding and foundation models on neural signals.</p>
-    </li>
-    <li class="timeline-island__item">
       <div class="timeline-island__row">
         <span class="timeline-island__date">2026 →</span>
         <span class="timeline-island__title">Research Associate, <a href="https://inc.ucsd.edu/people/#Associate-Members">UC San Diego (INC)</a></span>
