@@ -444,6 +444,25 @@
       month = Mar,
       pages = {e44559}
     }
+- id: paper-p43
+  num: 43
+  authors: Bonnet, S., Darley, G., Bouchard, F., Maia, I. C., Aristimunha, B., & Congedo, M.
+  year: 2026
+  title: 'SPD neural networks for BCI: a primer and a review'
+  summary: We review how neural networks use symmetric positive-definite matrices to decode EEG signals for brain–computer interfaces and compare them with convolutional networks and Riemannian classifiers.
+  venue: Unpublished manuscript
+  type: report
+  map:
+    area: Models
+    topic: Decoding architectures
+    label: SPD Neural Networks for BCI
+  bibtex: |-
+    @unpublished{Bonnet2026p43,
+      title = "{SPD} neural networks for {BCI}: a primer and a review",
+      author = {Bonnet, Stéphane and Darley, Gatien and Bouchard, Florent and Maia, Isabella Costa and Aristimunha, Bruno and Congedo, Marco},
+      year = {2026},
+      note = {Unpublished manuscript}
+    }
 - id: paper-p3
   num: 3
   authors: Aristimunha, B., Truong, D., Guetschel, P., Shirazi, S. Y., Guyon, I., Franco, A. R., ... & Delorme, A.
