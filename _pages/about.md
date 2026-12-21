@@ -58,6 +58,7 @@ redirect_from:
   })();
 </script>
 
+{% comment %}
 <section class="featured-paper featured-paper--video" aria-labelledby="masking-highlight-title">
   <div class="featured-paper__body">
     <p class="featured-paper__eyebrow">EEG foundation models · 2026</p>
@@ -108,6 +109,7 @@ redirect_from:
     </p>
   </div>
 </section>
+{% endcomment %}
 
 <section class="featured-paper">
   <a
